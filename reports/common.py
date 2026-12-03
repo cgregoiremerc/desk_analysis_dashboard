@@ -43,16 +43,21 @@ MUTED_TEXT  = "#777777"   # axes, subtitles
 GRID_COLOR  = "#E6E6E6"
 OTHER_COLOR = "#D9D9D9"   # "Other" bucket
 
-# Categorical palette used by every chart, in this order
+# Categorical palette for the Tonnes / Top 10 pages: clearly distinct colours
+# (the Fleet page keeps the red / dark grey / grey segment code)
 PALETTE = [
-    BRAND_RED, BRAND_DARK, BRAND_GREY,
-    "#9E0A0F",  # dark red
-    "#F28B8F",  # light red
-    "#5F5F5E",  # mid-dark grey
-    "#BDBDBD",  # light grey
-    "#C9363C",  # red 2
-    "#1E1E1D",  # near black
-    "#F7C4C6",  # very light red
+    "#E30613",  # red
+    "#1F77B4",  # blue
+    "#2CA02C",  # green
+    "#FF7F0E",  # orange
+    "#9467BD",  # purple
+    "#17BECF",  # teal
+    "#8C564B",  # brown
+    "#E377C2",  # pink
+    "#BCBD22",  # olive
+    "#3C3C3B",  # dark grey
+    "#AEC7E8",  # light blue
+    "#FFBB78",  # light orange
 ]
 
 

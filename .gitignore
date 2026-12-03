@@ -12,3 +12,13 @@ venv/
 # OS / editor cruft
 .DS_Store
 .vscode/
+
+# Generated emails
+email_output/
+
+# Files delivered by Claude (previews, tests)
+Claude outputs/
+
+# Email recipients (personal addresses, keep out of GitHub)
+email_recipients.txt
+email_recipients_monthly.txt

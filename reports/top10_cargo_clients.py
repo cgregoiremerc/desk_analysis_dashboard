@@ -29,7 +29,7 @@ COL_COUNTERPARTY = "Counterparty Short Name"
 
 EXTRA_REQUIRED_COLS = [COL_CARGO_ID, COL_COUNTERPARTY]
 
-PODIUM_COLORS = [c.BRAND_RED, c.BRAND_DARK, c.BRAND_GREY]  # #1, #2, #3 (dashboard colour code)
+PODIUM_COLORS = c.PALETTE[:3]  # #1, #2, #3 = same colours as in the Top 10 bar chart
 
 
 # ── Data prep ─────────────────────────────────────────────────────────────────
@@ -104,7 +104,7 @@ def _podium_chart(top10: pd.DataFrame, metric: str, year: int) -> go.Figure:
 
 
 def _bar_chart(top10: pd.DataFrame, metric: str, year: int) -> go.Figure:
-    """Horizontal gradient bar chart, #1 at the top."""
+    """Horizontal bar chart, one colour per client, #1 at the top."""
     df_sorted = top10.sort_values(metric, ascending=True)
     fig = px.bar(
         df_sorted,
@@ -112,8 +112,9 @@ def _bar_chart(top10: pd.DataFrame, metric: str, year: int) -> go.Figure:
         y=COL_COUNTERPARTY,
         orientation="h",
         text=metric,
-        color=metric,
-        color_continuous_scale=[[0, "#D9D9D9"], [0.5, c.BRAND_GREY], [1, c.BRAND_RED]],
+        color=COL_COUNTERPARTY,  # one distinct colour per client (#1 = first colour)
+        color_discrete_sequence=c.PALETTE,
+        category_orders={COL_COUNTERPARTY: top10.sort_values(metric, ascending=False)[COL_COUNTERPARTY].tolist()},
     )
     fig.update_traces(
         texttemplate="%{text:,.0f}",
@@ -136,7 +137,8 @@ def _bar_chart(top10: pd.DataFrame, metric: str, year: int) -> go.Figure:
     c.style_figure(fig, title=f"Top 10 Clients — {year}", height=460)
     fig.update_layout(margin=dict(t=60, b=10, l=10, r=60), showlegend=False)
     fig.update_xaxes(gridcolor=c.GRID_COLOR, showgrid=True)
-    fig.update_yaxes(showgrid=False)
+    fig.update_yaxes(showgrid=False, categoryorder="array",
+                     categoryarray=df_sorted[COL_COUNTERPARTY].tolist())  # #1 at the top
     return fig
 
 
